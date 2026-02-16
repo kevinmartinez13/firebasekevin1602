@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f9;
+            margin: 0;
+        }
+
+        .navbar {
+            background-color: #2f3640;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .container {
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            width: 500px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .row {
+            margin-bottom: 15px;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        .estado {
+            color: green;
+            font-weight: bold;
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div>ADSO Panel</div>
+    <div>
+        {{ datos.email }} |
+        <a href="{% url 'logout' %}">Cerrar sesión</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2>Perfil del Usuario</h2>
+
+        <div class="row">
+            <span class="label">Correo:</span> {{ datos.email }}
+        </div>
+
+        <div class="row">
+            <span class="label">UID:</span> {{ datos.uid }}
+        </div>
+
+        <div class="row">
+            <span class="label">Rol:</span> {{ datos.rol }}
+        </div>
+
+        <div class="row">
+            <span class="label">Estado:</span>
+            <span class="estado">{{ datos.estado }} ✔</span>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
